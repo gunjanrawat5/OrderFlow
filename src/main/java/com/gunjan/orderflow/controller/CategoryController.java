@@ -18,7 +18,7 @@ public class CategoryController {
     @Autowired
     private CategoryService categoryService;
 
-    @GetMapping("/")
+    @GetMapping
     public ResponseEntity<List<CategoryResponseDTO>> getAllCategorys(){
         return ResponseEntity.ok(categoryService.getAllCategories());
     }
@@ -28,7 +28,7 @@ public class CategoryController {
         return ResponseEntity.ok(categoryService.getCategoryById(id));
     }
 
-    @PostMapping("/")
+    @PostMapping
     public ResponseEntity<CategoryResponseDTO> createCategory(@RequestBody CreateCategoryRequestDTO createCategoryRequestDTO){
         return ResponseEntity.ok(categoryService.createCategory(createCategoryRequestDTO));
     }

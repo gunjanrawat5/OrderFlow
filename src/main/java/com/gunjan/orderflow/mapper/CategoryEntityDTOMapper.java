@@ -11,7 +11,9 @@ import java.util.List;
 
 public class CategoryEntityDTOMapper {
     public static CategoryResponseDTO convertCategoryToCategoryResponseDTO(Category category){
+
         CategoryResponseDTO categoryResponseDTO = new CategoryResponseDTO();
+        categoryResponseDTO.setCategoryId(category.getUuid());
         categoryResponseDTO.setCategoryName(category.getName());
         List<ProductResponseDTO> productResponseDTOS = new ArrayList<>();
         if(!(category.getProducts() == null || category.getProducts().isEmpty())){
